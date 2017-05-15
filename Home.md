@@ -1,0 +1,2 @@
+----create the XML file in the D:\temp
+BCP "select [LoadCommandID],[PublicID], [AddressLine1], CreateTime from [ClaimCenter].[dbo].[cc_address] for xml raw('cc_address'), elements" QUERYOUT "d:\temp\test.XML" -c -t -T -S localhost
