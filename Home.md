@@ -14,6 +14,8 @@ char(13) 回车键
 **# ----stuff()实现相同ID的列，其字符串水平拼接(合并列)；**
 /* stuff(param1, startIndex, length, param2)
 说明：将param1中自startIndex(SQL中都是从1开始，而非0)起，删除length个字符，然后用param2替换删掉的字符。*/
-
 SELECT id, value = stuff((SELECT ',' + value FROM tb AS t WHERE t.id = tb.id FOR xml path('')), 1, 1, '') FROM tb
 GROUP BY id
+
+**# ----issue：FOR XML does not support CLR types - cast CLR types explicitly into one of the supported types in FOR XML queries.**
+这个问题是由于指定for xml的表里有Geography类型的列，解决的方法是：x(类型为Geo的列).ToString 这样Geo的列会变为Point(经纬度值)
